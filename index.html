@@ -31,6 +31,10 @@ main{max-width:560px;margin:0 auto}
 .meta{opacity:.88;font-size:14px;margin-top:8px;text-align:center}
 .badge{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--accent);color:#111;font-weight:800;font-size:12px}
 .rank{font-size:34px;font-weight:800}
+.playoffs{display:inline-block;margin-top:12px;padding:6px 14px;border-radius:999px;font-weight:800;font-size:14px}
+.playoffs.yes{background:#1e9e4f;color:#fff}
+.playoffs.no{background:rgba(255,90,90,.22);color:#ffb3b3;border:1px solid rgba(255,90,90,.55)}
+.playoffs.off{background:rgba(255,255,255,.16);color:#fff;border:1px solid var(--line)}
 .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
 .row:first-of-type{border-top:none}
 .news{list-style:none;margin:0;padding:0}
@@ -56,7 +60,7 @@ nav button.active{background:rgba(255,255,255,.92);color:#111;transform:scale(1.
 <button id="update">Nouvelle version disponible · toucher pour mettre à jour</button>
 <nav id="nav" aria-label="Équipes"></nav>
 <script>
-const VERSION = "2026-12-20.3";
+const VERSION = "2026-12-20.4";
 const ICONS = {
 basket:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c6 6 6 30 0 36M24 6c-6 6-6 30 0 36M10 12c8 5 20 5 28 0M10 36c8-5 20-5 28 0"/></svg>',
 football:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><ellipse cx="24" cy="24" rx="19" ry="11" transform="rotate(-35 24 24)"/><path d="M19 29l10-10M21 24l3 3M25 20l3 3M17 28l3 3"/></svg>',
@@ -66,7 +70,7 @@ baseball:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-widt
 const TEAMS = [
 {id:"celtics",name:"Celtics",full:"Boston Celtics",league:"NBA · TD Garden",icon:"basket",bg:"#04381c",bg2:"#007A33",accent:"#E8C97A",
  last:{label:"Dernier résultat · vendredi 18 décembre 2026",home:"Celtics",away:"Utah Jazz",score:"144 – 129",badge:"Victoire · 8e de suite",meta:"TD Garden · Jayson Tatum 35 pts, 11 passes · 28 tirs à 3 points, à un du record NBA"},
- rank:{big:"1er à l'Est",rows:[["Bilan","20 victoires · 8 défaites"],["Conférence Est","1er, devant Philadelphie (19-9)"],["Série","8 victoires de suite"]]},
+ rank:{big:"1er à l'Est",playoffs:{cls:"yes",text:"Playoffs : oui · en position de playoffs"},rows:[["Bilan","20 victoires · 8 défaites"],["Conférence Est","1er, devant Philadelphie (19-9)"],["Série","8 victoires de suite"]]},
  next:{label:"Prochain match · heure française",match:"Celtics vs Detroit Pistons",when:"Lundi 21 décembre 2026 · 02 h 00",where:"TD Garden, Boston · dimanche 20 h 00 heure de Boston",tv:"NBC Sports Boston (États-Unis) · NBA League Pass en France, beIN Sports selon programmation"},
  news:[
   ["Tatum marque 35 points, les Celtics rentrent 28 tirs à 3 points contre Utah","Associated Press via TSN · 19 décembre 2026","https://www.tsn.ca/nba/article/tatum-scores-35-celtics-hit-season-high-28-three-pointers-in-rout-of-jazz/"],
@@ -75,7 +79,7 @@ const TEAMS = [
   ["Neemias Queta sorti sur contusion au genou droit contre Utah","Associated Press via TSN · 19 décembre 2026","https://www.tsn.ca/nba/article/tatum-scores-35-celtics-hit-season-high-28-three-pointers-in-rout-of-jazz/"]]},
 {id:"patriots",name:"Patriots",full:"New England Patriots",league:"NFL · Gillette Stadium, Foxborough",icon:"football",bg:"#000a24",bg2:"#002244",accent:"#FF6B6B",
  last:{label:"Dernier résultat · jeudi 10 décembre 2026",home:"Patriots",away:"Minnesota Vikings",score:"9 – 10",badge:"Défaite d'un point",meta:"Gillette Stadium · aucun touchdown, 193 yards en attaque"},
- rank:{big:"2e AFC East",rows:[["Bilan","7 victoires · 6 défaites"],["AFC","8e, juste hors des playoffs"],["Division","4-0 contre l'AFC East"]]},
+ rank:{big:"2e AFC East",playoffs:{cls:"no",text:"Playoffs : non · 8e AFC, juste hors playoffs à ce jour"},rows:[["Bilan","7 victoires · 6 défaites"],["AFC","8e, juste hors des playoffs"],["Division","4-0 contre l'AFC East"]]},
  next:{label:"Prochain match · heure française",match:"Kansas City Chiefs vs Patriots",when:"Mardi 22 décembre 2026 · 02 h 15",where:"Arrowhead Stadium, Kansas City · lundi 20 h 15 heure de Boston · Monday Night Football",tv:"ESPN / ABC (États-Unis) · NFL Game Pass sur DAZN en France, beIN Sports selon programmation"},
  news:[
   ["Les chances de playoffs des Patriots basculent sur le match du lundi soir à Kansas City","Athlon Sports / PFF · 18 décembre 2026","https://athlonsports.com/nfl/patriots-playoff-odds-pff-chiefs-monday-night"],
@@ -84,7 +88,7 @@ const TEAMS = [
   ["Drake Maye toujours absent, Tommy DeVito touché aux côtes mais attendu lundi","NESN · 18 décembre 2026","https://nesn.com/new-england-patriots/news/patriots-chiefs-matchup-shift-playoff-odds/45c4cd837df07878a0ecce16"]]},
 {id:"bruins",name:"Bruins",full:"Boston Bruins",league:"NHL · TD Garden",icon:"hockey",bg:"#0a0a0a",bg2:"#2b2103",accent:"#FFB81C",
  last:{label:"Dernier résultat · samedi 19 décembre 2026",home:"New Jersey Devils",away:"Bruins",score:"5 – 2",badge:"Défaite · 2e de suite",meta:"Prudential Center, Newark · les Devils marquent 4 buts de suite"},
- rank:{big:"5e Atlantique",rows:[["Bilan","19 V · 15 D · 1 DP · 39 points"],["Conférence Est","2e wild card provisoire"],["Forme","4-6-0 sur les 10 derniers"]]},
+ rank:{big:"5e Atlantique",playoffs:{cls:"yes",text:"Playoffs : oui · 2e wild card Est provisoire"},rows:[["Bilan","19 V · 15 D · 1 DP · 39 points"],["Conférence Est","2e wild card provisoire"],["Forme","4-6-0 sur les 10 derniers"]]},
  next:{label:"Prochain match · heure française",match:"Bruins vs Philadelphia Flyers",when:"Dimanche 20 décembre 2026 · 19 h 00",where:"TD Garden, Boston · 13 h 00 heure de Boston, match en soirée française",tv:"NESN (États-Unis) · DAZN (NHL.TV) en France"},
  news:[
   ["Les difficultés des Bruins continuent, défaite 5-2 chez les Devils","Sports Illustrated · 19 décembre 2026","https://www.si.com/nhl/bruins/onsi/news/boston-bruins-struggles-continue-in-5-2-defeat-to-new-jersey-devils"],
@@ -93,7 +97,7 @@ const TEAMS = [
   ["Pastrnak de retour, meilleur pointeur des Bruins avec 34 points","NHL.com · 19 décembre 2026","https://www.nhl.com/devils/news/topic/game-day/njd-vs-bos/12-19-2026/2026020567/preview-2026020567"]]},
 {id:"redsox",name:"Red Sox",full:"Boston Red Sox",league:"MLB · Fenway Park · hors saison",icon:"baseball",bg:"#0C2340",bg2:"#7a1220",accent:"#FF8A8A",
  last:{label:"Dernier match de la saison 2026 · Wild Card Series",home:"New York Yankees",away:"Red Sox",score:"9 – 2",badge:"Saison terminée",meta:"Yankee Stadium · défaite en Wild Card Series contre les Yankees, après un 0-9 au premier match"},
- rank:{big:"3e AL East 2026",rows:[["Bilan 2026","87 victoires · 75 défaites"],["Playoffs","2e wild card de l'American League"],["Actuellement","Hors saison · lockout MLB depuis début décembre"]]},
+ rank:{big:"3e AL East 2026",playoffs:{cls:"off",text:"Playoffs : saison terminée, éliminés en Wild Card"},rows:[["Bilan 2026","87 victoires · 75 défaites"],["Playoffs","2e wild card de l'American League"],["Actuellement","Hors saison · lockout MLB depuis début décembre"]]},
  next:{label:"Prochain rendez-vous · heure française à confirmer",match:"Spring training · Red Sox vs Northeastern (exhibition)",when:"Vendredi 19 février 2027 · heure à confirmer",where:"JetBlue Park, Fort Myers · reprise 2027 le 24 mars à Seattle, sous réserve du lockout",tv:"diffusion à confirmer (hors saison)"},
  news:[
   ["Le staff de Chad Tracy finalisé pour 2027, Duncan et Schatzley nommés","The Fenway Ledger · 19 décembre 2026","https://betabriefing.ai/channels/the-fenway-ledger/briefings/2026-12-19/"],
@@ -106,7 +110,7 @@ TEAMS.forEach((t,i)=>{
  const s=document.createElement('section');s.className='page'+(i===0?' active':'');s.id='page-'+t.id;
  s.innerHTML=
  '<div class="card"><h2>'+t.last.label+'</h2><div class="score"><div class="team">'+t.last.home+'</div><div class="big">'+t.last.score+'</div><div class="team">'+t.last.away+'</div></div><div class="meta"><span class="badge">'+t.last.badge+'</span></div><div class="meta">'+t.last.meta+'</div></div>'+
- '<div class="card"><h2>Classement</h2><div class="rank">'+t.rank.big+'</div>'+t.rank.rows.map(r=>'<div class="row"><span>'+r[0]+'</span><strong>'+r[1]+'</strong></div>').join('')+'</div>'+
+ '<div class="card"><h2>Classement</h2><div class="rank">'+t.rank.big+'</div>'+t.rank.rows.map(r=>'<div class="row"><span>'+r[0]+'</span><strong>'+r[1]+'</strong></div>').join('')+'<div><span class="playoffs '+t.rank.playoffs.cls+'">'+t.rank.playoffs.text+'</span></div></div>'+
  '<div class="card"><h2>'+t.next.label+'</h2><div style="font-size:21px;font-weight:800">'+t.next.match+'</div><div style="font-size:19px;margin-top:6px;color:var(--accent);font-weight:800">'+t.next.when+'</div><div class="meta" style="text-align:left">'+t.next.where+'</div><div class="meta" style="text-align:left;margin-top:10px"><strong>Diffusion :</strong> '+t.next.tv+'</div></div>'+
  '<div class="card"><h2>Actualités</h2><ul class="news">'+t.news.map(n=>'<li><a href="'+n[2]+'" target="_blank" rel="noopener">'+n[0]+'</a><span class="src">'+n[1]+'</span></li>').join('')+'</ul></div>';
  main.appendChild(s);
