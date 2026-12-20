@@ -1,0 +1,15 @@
+{
+  "background_color": "#0C2340",
+  "display": "standalone",
+  "icons": [
+    { "purpose": "any", "sizes": "any", "src": "icon.svg", "type": "image/svg+xml" },
+    { "purpose": "any", "sizes": "192x192", "src": "icon-192.png", "type": "image/png" },
+    { "purpose": "any", "sizes": "512x512", "src": "icon-512.png", "type": "image/png" }
+  ],
+  "lang": "fr",
+  "name": "Sports Boston",
+  "scope": ".",
+  "short_name": "Boston",
+  "start_url": ".",
+  "theme_color": "#007A33"
+}
