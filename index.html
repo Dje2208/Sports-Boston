@@ -63,7 +63,7 @@ nav button.active{background:rgba(255,255,255,.92);color:#111;transform:scale(1.
 <button id="update">Nouvelle version disponible · toucher pour mettre à jour</button>
 <nav id="nav" aria-label="Équipes"></nav>
 <script>
-const VERSION = "2026-12-20.8";
+const VERSION = "2026-12-20.9";
 const ICONS = {
 basket:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c6 6 6 30 0 36M24 6c-6 6-6 30 0 36M10 12c8 5 20 5 28 0M10 36c8-5 20-5 28 0"/></svg>',
 football:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><ellipse cx="24" cy="24" rx="19" ry="11" transform="rotate(-35 24 24)"/><path d="M19 29l10-10M21 24l3 3M25 20l3 3M17 28l3 3"/></svg>',
@@ -121,7 +121,9 @@ TEAMS.forEach((t,i)=>{
  b.innerHTML=ICONS[t.icon]+'<span>'+t.name+'</span>';
  b.onclick=()=>select(t,b);nav.appendChild(b);
 });
+let currentIndex=0;
 function select(t,btn){
+ currentIndex=TEAMS.indexOf(t);
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  document.getElementById('page-'+t.id).classList.add('active');
  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
@@ -139,6 +141,39 @@ function select(t,btn){
  document.querySelector('meta[name=theme-color]').setAttribute('content',t.bg2);
  window.scrollTo({top:0,behavior:'smooth'});
 }
+function selectByIndex(i){
+ if(i<0||i>=TEAMS.length||i===currentIndex)return;
+ select(TEAMS[i],nav.children[i]);
+}
+// Swipe horizontal tactile : gauche = équipe suivante, droite = précédente,
+// dans l'ordre Celtics → Patriots → Bruins → Red Sox, sans boucle.
+// Seuil net et direction dominante horizontale pour ne pas gêner le
+// défilement vertical ; gestes partant d'un lien, bouton ou de la barre ignorés.
+(function(){
+ let startX=0,startY=0,startTime=0,tracking=false,swipedAt=0;
+ document.addEventListener('touchstart',e=>{
+  tracking=false;
+  if(e.touches.length!==1)return;
+  if(e.target.closest('a,button,nav,input,select,textarea'))return;
+  const t=e.touches[0];
+  if(t.clientX<24||t.clientX>window.innerWidth-24)return;
+  startX=t.clientX;startY=t.clientY;startTime=Date.now();tracking=true;
+ },{passive:true});
+ document.addEventListener('touchend',e=>{
+  if(!tracking)return;
+  tracking=false;
+  if(e.changedTouches.length!==1||Date.now()-startTime>800)return;
+  const t=e.changedTouches[0];
+  const dx=t.clientX-startX,dy=t.clientY-startY;
+  if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.8)return;
+  swipedAt=Date.now();
+  selectByIndex(currentIndex+(dx<0?1:-1));
+ },{passive:true});
+ document.addEventListener('touchcancel',()=>{tracking=false;},{passive:true});
+ document.addEventListener('click',e=>{
+  if(Date.now()-swipedAt<350){e.preventDefault();e.stopPropagation();}
+ },true);
+})();
 if('serviceWorker' in navigator){
  navigator.serviceWorker.register('sw.js').then(reg=>{
   reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)document.getElementById('update').style.display='block';});});
