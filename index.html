@@ -34,6 +34,8 @@ main{max-width:560px;margin:0 auto}
 .playoffs{display:inline-block;margin-top:12px;padding:6px 14px;border-radius:999px;font-weight:800;font-size:14px;border:1px solid transparent}
 #page-celtics .playoffs{background:#007A33;color:#fff;border-color:#E8C97A}
 #page-patriots .playoffs{background:#C60C30;color:#fff;border-color:rgba(255,255,255,.55)}
+#page-patriots .card{border-top:3px solid #C60C30}
+#page-patriots .badge{background:#C60C30;color:#fff}
 #page-bruins .playoffs{background:#FFB81C;color:#111;border-color:#000}
 #page-redsox .playoffs{background:#fff;color:#BD3039;border-color:#BD3039}
 .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
@@ -61,7 +63,7 @@ nav button.active{background:rgba(255,255,255,.92);color:#111;transform:scale(1.
 <button id="update">Nouvelle version disponible · toucher pour mettre à jour</button>
 <nav id="nav" aria-label="Équipes"></nav>
 <script>
-const VERSION = "2026-12-20.6";
+const VERSION = "2026-12-20.7";
 const ICONS = {
 basket:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c6 6 6 30 0 36M24 6c-6 6-6 30 0 36M10 12c8 5 20 5 28 0M10 36c8-5 20-5 28 0"/></svg>',
 football:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><ellipse cx="24" cy="24" rx="19" ry="11" transform="rotate(-35 24 24)"/><path d="M19 29l10-10M21 24l3 3M25 20l3 3M17 28l3 3"/></svg>',
@@ -78,7 +80,7 @@ const TEAMS = [
   ["Les Celtics frôlent l'histoire NBA dans leur victoire dominante sur le Jazz","NESN · 19 décembre 2026","https://nesn.com/boston-celtics/news/celtics-nearly-make-nba-history-dominant-victory-over-jazz/e24c9815eed1c50ca6c44db8"],
   ["Tatum profite de chaque instant de cette série historique","SportyTV · 19 décembre 2026","https://sporty.com/news/celtics-star-tatum-enjoying-every-bit-of-historic-run/1dt1vw0oux0801c2kl10n40309"],
   ["Neemias Queta sorti sur contusion au genou droit contre Utah","Associated Press via TSN · 19 décembre 2026","https://www.tsn.ca/nba/article/tatum-scores-35-celtics-hit-season-high-28-three-pointers-in-rout-of-jazz/"]]},
-{id:"patriots",name:"Patriots",full:"New England Patriots",league:"NFL · Gillette Stadium, Foxborough",icon:"football",bg:"#000a24",bg2:"#002244",accent:"#FF2E4D",card:"rgba(198,12,48,.16)",line:"rgba(255,71,87,.42)",title:"#FF4757",num:"#FF4757",team:"#FF6B7A",
+{id:"patriots",name:"Patriots",full:"New England Patriots",league:"NFL · Gillette Stadium, Foxborough",icon:"football",bg:"#000d21",bg2:"#002244",accent:"#E31837",card:"rgba(176,183,188,.10)",line:"rgba(198,12,48,.65)",title:"#FFFFFF",num:"#FFFFFF",team:"#B0B7BC",
  last:{label:"Dernier résultat · jeudi 10 décembre 2026",home:"Patriots",away:"Minnesota Vikings",score:"9 – 10",badge:"Défaite d'un point",meta:"Gillette Stadium · aucun touchdown, 193 yards en attaque"},
  rank:{big:"2e AFC East",playoffs:{cls:"no",text:"Playoffs : non · 8e AFC, juste hors playoffs à ce jour"},rows:[["Bilan","7 victoires · 6 défaites"],["AFC","8e, juste hors des playoffs"],["Division","4-0 contre l'AFC East"]]},
  next:{label:"Prochain match · heure française",match:"Kansas City Chiefs vs Patriots",when:"Mardi 22 décembre 2026 · 02 h 15",where:"Arrowhead Stadium, Kansas City · lundi 20 h 15 heure de Boston · Monday Night Football",tv:"ESPN / ABC (États-Unis) · NFL Game Pass sur DAZN en France, beIN Sports selon programmation"},

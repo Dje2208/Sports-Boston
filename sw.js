@@ -1,5 +1,5 @@
 // Service worker Sports Boston : réseau d'abord, cache en secours hors-ligne.
-const CACHE = "sports-boston-2026-12-20.6";
+const CACHE = "sports-boston-2026-12-20.7";
 self.addEventListener("install", e => { self.skipWaiting(); });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
