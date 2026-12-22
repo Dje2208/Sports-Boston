@@ -59,11 +59,11 @@ nav button.active{background:rgba(255,255,255,.92);color:#111;transform:scale(1.
 <div class="sub" id="subtitle">NBA · TD Garden</div>
 </header>
 <main id="main"></main>
-<p class="note">Données au lundi 21 décembre 2026, heures françaises (Europe/Paris). Mise à jour par Jarvis.</p>
+<p class="note">Données au mardi 22 décembre 2026, heures françaises (Europe/Paris). Mise à jour par Jarvis.</p>
 <button id="update">Nouvelle version disponible · toucher pour mettre à jour</button>
 <nav id="nav" aria-label="Équipes"></nav>
 <script>
-const VERSION = "2026-12-21.1";
+const VERSION = "2026-12-22.1";
 const ICONS = {
 basket:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c6 6 6 30 0 36M24 6c-6 6-6 30 0 36M10 12c8 5 20 5 28 0M10 36c8-5 20-5 28 0"/></svg>',
 football:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><ellipse cx="24" cy="24" rx="19" ry="11" transform="rotate(-35 24 24)"/><path d="M19 29l10-10M21 24l3 3M25 20l3 3M17 28l3 3"/></svg>',
@@ -79,34 +79,35 @@ const TEAMS = [
   ["Tatum marque 35 points, les Celtics résistent aux Pistons pour une 9e victoire de suite","Associated Press via TSN · 21 décembre 2026","https://www.tsn.ca/nba/article/tatum-pours-in-35-as-celtics-survive-pistons-for-ninth-straight-win/"],
   ["Tatum et Paul George, 30 points chacun, portent Boston contre Detroit","Celtics Wire · 20 décembre 2026","https://celticswire.usatoday.com/story/sports/nba/celtics/2026/12/20/jayson-tatum-paul-george-power-celtics-past-pistons-in-118-115-win/93326307007/"],
   ["Mitchell Robinson ajoute 12 points et 11 rebonds, Queta absent sur blessure au genou","Reuters · 21 décembre 2026","https://www.reuters.com/sports/basketball/jayson-tatum-shines-late-leading-surging-celtics-past-pistons--flm-2026-12-21/"],
-  ["Cinquième match de suite à 30 points ou plus pour Tatum","NBC Sports · 20 décembre 2026","https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-20/jayson-tatum-erupts-for-35-in-win-over-pistons"]]},
+  ["Tatum peut devenir le premier Celtic à 35 points sur cinq matchs de suite, mercredi contre Portland","NESN · 21 décembre 2026","https://nesn.com/boston-celtics/news/jayson-tatum-could-accomplish-something-no-celtics-player-has-ever-done/bcb20150c6ce8946d538d18a"],
+  ["Queta (genou) au jour le jour, retour espéré pendant la semaine de Noël","Heavy · 20 décembre 2026","https://heavy.com/sports/celtics-joe-mazzulla-shares-encouraging-news-on-injured-starter/"]]},
 {id:"patriots",name:"Patriots",full:"New England Patriots",league:"NFL · Gillette Stadium, Foxborough",icon:"football",bg:"#000d21",bg2:"#002244",accent:"#E31837",card:"rgba(176,183,188,.10)",line:"rgba(198,12,48,.65)",title:"#FFFFFF",num:"#FFFFFF",team:"#B0B7BC",
- last:{label:"Dernier résultat · jeudi 10 décembre 2026",home:"Patriots",away:"Minnesota Vikings",score:"9 – 10",badge:"Défaite d'un point",meta:"Gillette Stadium · aucun touchdown, 193 yards en attaque"},
- rank:{big:"2e AFC East",playoffs:{cls:"no",text:"Playoffs : non · 8e AFC, juste hors playoffs à ce jour"},rows:[["Bilan","7 victoires · 6 défaites"],["AFC","8e, juste hors des playoffs"],["Division","4-0 contre l'AFC East"]]},
- next:{label:"Prochain match · heure française",match:"Kansas City Chiefs vs Patriots",when:"Mardi 22 décembre 2026 · 02 h 15",where:"Arrowhead Stadium, Kansas City · lundi 20 h 15 heure de Boston · Monday Night Football",tv:"ESPN / ABC (États-Unis) · NFL Game Pass sur DAZN en France, beIN Sports selon programmation"},
+ last:{label:"Dernier résultat · lundi 21 décembre 2026",home:"Kansas City Chiefs",away:"Patriots",score:"20 – 23",badge:"Victoire à 8 secondes de la fin",meta:"Arrowhead Stadium · DeVito 255 yards et 2 touchdowns, passe gagnante de 9 yards à Hunter Henry à 8 secondes de la fin · Mahomes limité à 109 yards"},
+ rank:{big:"2e AFC East",playoffs:{cls:"yes",text:"Playoffs : oui · 7e AFC, dernier wild card à ce jour"},rows:[["Bilan","8 victoires · 6 défaites"],["AFC","7e, devant Cleveland (8-6) au tiebreaker"],["Reste à jouer","Jets, puis Broncos et Dolphins à domicile"]]},
+ next:{label:"Prochain match · heure française",match:"New York Jets vs Patriots",when:"Dimanche 27 décembre 2026 · 19 h 00",where:"MetLife Stadium, East Rutherford · dimanche 13 h 00 heure de Boston",tv:"CBS (États-Unis) · NFL Game Pass sur DAZN en France, beIN Sports selon programmation"},
  news:[
-  ["Henderson forfait lundi soir à Kansas City, DeVito incertain (poitrine)","Patriots.com · 20 décembre 2026","https://www.patriots.com/news/week-15-injury-report-patriots-at-chiefs"],
-  ["TreVeyon Henderson déclassé forfait pour le Monday Night Football","NBC Sports · 20 décembre 2026","https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/patriots-downgrade-rb-treveyon-henderson-to-out-for-monday-night"],
-  ["Classement AFC : les Patriots 8es, juste hors playoffs avant le match de lundi","Democrat and Chronicle · 20 décembre 2026","https://www.democratandchronicle.com/story/sports/football/nfl/bills/2026/12/19/nfl-playoff-picture-afc-nfc-standings-seeds-week-15-scores/93315056007/"],
-  ["Patrick Mahomes hors du rapport de blessures, attendu lundi soir","KC Reporter · 20 décembre 2026","https://kcreporter.com/patriots-rule-out-running-back-treveyon-henderson-list-quarterback-tommy-devito-questionable-for-monday-night-at-arrowhead"]]},
+  ["DeVito trouve Henry à 8 secondes de la fin, les Patriots renversent les Chiefs 23-20","Associated Press via TSN · 22 décembre 2026","https://www.tsn.ca/nfl/article/patriots-beat-chiefs-on-touchdown-pass-with-eight-seconds-left-in-wild-comeback/"],
+  ["Les Patriots passent 7es de l'AFC et tiennent le dernier wild card après la semaine 15","USA Today · 21 décembre 2026","https://www.usatoday.com/story/sports/nfl/2026/12/21/chiefs-patriots-score-stats-highlights-monday-night-football--live/93273856007/"],
+  ["DeVito, remplaçant de Maye, surclasse Mahomes à Arrowhead","Reuters · 22 décembre 2026","https://www.reuters.com/sports/nfl/tommy-devito-powers-pats-last-minute-td-drive-win-over-chiefs--flm-2026-12-22/"],
+  ["Le drive gagnant de 59 yards en 1 min 22, raconté minute par minute","NESN · 22 décembre 2026","https://nesn.com/new-england-patriots/news/patriots-vs-chiefs-score-updates-highlights-week-15-game/b19657b9a96b4993e3634d08"]]},
 {id:"bruins",name:"Bruins",full:"Boston Bruins",league:"NHL · TD Garden",icon:"hockey",bg:"#0a0a0a",bg2:"#2b2103",accent:"#FFB81C",
  last:{label:"Dernier résultat · dimanche 20 décembre 2026",home:"Bruins",away:"Philadelphia Flyers",score:"1 – 4",badge:"Défaite · 3e de suite",meta:"TD Garden · seul but de Charlie McAvoy, 26 arrêts de Jeremy Swayman · réunion entre joueurs après le match"},
  rank:{big:"6e Atlantique",playoffs:{cls:"no",text:"Playoffs : non · hors wild card à ce jour, à 2 points"},rows:[["Bilan","19 V · 16 D · 1 DP · 39 points"],["Wild card Est","Derrière Montréal (43 pts) et Buffalo (41 pts)"],["Forme","3-7-0 sur les 10 derniers"]]},
- next:{label:"Prochain match · heure française",match:"New York Islanders vs Bruins",when:"Mercredi 23 décembre 2026 · 01 h 00",where:"UBS Arena, Elmont · mardi 19 h 00 heure de Boston",tv:"NESN / ESPN+ (États-Unis) · DAZN (NHL.TV) en France"},
+ next:{label:"Prochain match · heure française",match:"New York Islanders vs Bruins",when:"Mercredi 23 décembre 2026 · 01 h 00",where:"UBS Arena, Elmont · mardi 19 h 00 heure de Boston",tv:"MSGSN / ESPN+ (États-Unis) · DAZN (NHL.TV) en France"},
  news:[
   ["Doublé de Noah Cates, les Flyers battent les Bruins 4-1, réunion entre joueurs à Boston","NHL.com · 20 décembre 2026","https://www.nhl.com/bruins/news/philadelphia-flyers-boston-bruins-game-recap-december-20-2026-x4882"],
   ["Début de match raté et attaque en panne : les leçons de la défaite contre Philadelphie","NESN · 20 décembre 2026","https://nesn.com/boston-bruins/news/bruins-flyers-takeaways-slow-start-offensive-struggles/c1adbe6598036ca1e1347910"],
-  ["Swayman encaisse au moins trois buts pour un 10e départ de suite","Reuters · 20 décembre 2026","https://www.reuters.com/sports/nhl/flyers-grab-early-lead-stifle-bruins-fifth-straight-win--flm-2026-12-20/"],
-  ["Troisième défaite de suite à domicile, déplacement chez les Islanders mardi","Sports Illustrated · 20 décembre 2026","https://www.si.com/nhl/bruins/onsi/news/bruins-suffer-loss-flyers"]]},
+  ["Avant-goût Islanders-Bruins : Boston première équipe hors playoffs, à 39 points","NHL.com · 22 décembre 2026","https://www.nhl.com/islanders/news/game-preview-islanders-vs-bruins-dec-22-2026"],
+  ["Les Islanders diminués mais résilients avant de recevoir les Bruins mardi","Reuters · 21 décembre 2026","https://www.reuters.com/sports/nhl/injury-riddled-islanders-remain-resilient-ahead-bruins-clash--flm-2026-12-21/"]]},
 {id:"redsox",name:"Red Sox",full:"Boston Red Sox",league:"MLB · Fenway Park · hors saison",icon:"baseball",bg:"#8f1220",bg2:"#D22630",accent:"#FFFFFF",card:"rgba(12,35,64,.30)",line:"rgba(255,255,255,.45)",title:"#FFFFFF",num:"#FFFFFF",team:"#FFFFFF",
  last:{label:"Dernier match de la saison 2026 · Wild Card Series",home:"New York Yankees",away:"Red Sox",score:"9 – 2",badge:"Saison terminée",meta:"Yankee Stadium · défaite en Wild Card Series contre les Yankees, après un 0-9 au premier match"},
  rank:{big:"3e AL East 2026",playoffs:{cls:"off",text:"Playoffs : saison terminée, éliminés en Wild Card"},rows:[["Bilan 2026","87 victoires · 75 défaites"],["Playoffs","2e wild card de l'American League"],["Actuellement","Hors saison · lockout MLB depuis début décembre"]]},
  next:{label:"Prochain rendez-vous · heure française à confirmer",match:"Spring training · Red Sox vs Northeastern (exhibition)",when:"Vendredi 19 février 2027 · heure à confirmer",where:"JetBlue Park, Fort Myers · reprise 2027 le 24 mars à Seattle, sous réserve du lockout",tv:"diffusion à confirmer (hors saison)"},
  news:[
-  ["Intersaison défavorable en chiffres pendant que le lockout MLB se poursuit","NESN · 20 décembre 2026","https://nesn.com/boston-red-sox/news/red-sox-face-concerning-al-east-reality-mlb-lockout-continues/cbe91f3132933bc15534ac62"],
-  ["Trevor Bauer se propose aux Red Sox sur un contrat de ligue mineure pendant le lockout","NESN · 20 décembre 2026","https://nesn.com/boston-red-sox/news/former-cy-young-makes-pitch-join-red-sox-during-mlb-lockout/b440fd29cacd6ac61bc09627"],
-  ["Boston mise sur les métriques de contact pour justifier les rôles de Mead et Bauers en 2027","The Fenway Ledger · 20 décembre 2026","https://betabriefing.ai/channels/the-fenway-ledger/briefings/2026-12-20/"],
-  ["Alex Cora se confie sur sa relation avec Craig Breslow après son licenciement","Yardbarker · 17 décembre 2026","https://www.yardbarker.com/mlb/articles/it_wasnt_easy_alex_cora_opens_up_about_his_dynamic_with_craig_breslow_after_red_sox_firing/s1_17730_44724631"]]}
+  ["Pendant le lockout, Boston recrute des lanceurs en contrats de ligue mineure","ESPN · 21 décembre 2026","https://www.espn.ph/mlb/story/_/id/50819219/mlb-lockout-angels-phillies-yankees-dodgers"],
+  ["Les Red Sox veulent encore ajouter des bras, malgré le gel des mouvements majeurs","Yardbarker · 21 décembre 2026","https://www.yardbarker.com/mlb/articles/red_soxs_aggressive_plans_to_add_emerge_amid_mlb_lockout/s1_17107_44745318"],
+  ["Casas en forme en ligue d'hiver dominicaine, embouteillage en première base","The Fenway Ledger · 21 décembre 2026","https://betabriefing.ai/channels/the-fenway-ledger/briefings/2026-12-21/"],
+  ["Intersaison défavorable en chiffres pendant que le lockout MLB se poursuit","NESN · 20 décembre 2026","https://nesn.com/boston-red-sox/news/red-sox-face-concerning-al-east-reality-mlb-lockout-continues/cbe91f3132933bc15534ac62"]]}
 ];
 const main=document.getElementById('main'),nav=document.getElementById('nav');
 TEAMS.forEach((t,i)=>{
