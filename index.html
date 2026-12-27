@@ -59,11 +59,11 @@ nav button.active{background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.35);color:#1
 <div class="sub" id="subtitle">NBA · TD Garden</div>
 </header>
 <main id="main"></main>
-<p class="note">Données au samedi 26 décembre 2026, heures françaises (Europe/Paris). Mise à jour par Jarvis.</p>
+<p class="note">Données au dimanche 27 décembre 2026, heures françaises (Europe/Paris). Mise à jour par Jarvis.</p>
 <div id="updateBanner" hidden role="status"><span>Une nouvelle version de Sports Boston est disponible.</span><button id="updateBtn" type="button">Mettre à jour</button></div>
 <nav id="nav" aria-label="Équipes"></nav>
 <script>
-const VERSION = "2026-12-26.2";
+const VERSION = "2026-12-27.1";
 const ICONS = {
 basket:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c6 6 6 30 0 36M24 6c-6 6-6 30 0 36M10 12c8 5 20 5 28 0M10 36c8-5 20-5 28 0"/></svg>',
 football:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><ellipse cx="24" cy="24" rx="19" ry="11" transform="rotate(-35 24 24)"/><path d="M19 29l10-10M21 24l3 3M25 20l3 3M17 28l3 3"/></svg>',
@@ -76,35 +76,38 @@ const TEAMS = [
  rank:{big:"1er à l'Est",playoffs:{cls:"yes",text:"Playoffs : oui · en position de playoffs"},rows:[["Bilan","23 victoires · 8 défaites"],["Conférence Est","1er, 3 matchs devant Philadelphie et Miami (20-11)"],["Série","11 victoires de suite"]]},
  next:{label:"Prochain match · heure française",match:"Celtics vs Cleveland Cavaliers",when:"Mardi 29 décembre 2026 · 02 h 00 (nuit de lundi à mardi)",where:"TD Garden, Boston · lundi 28 décembre 20 h 00 heure de Boston, Cleveland 14-17",tv:"NBC / Peacock (États-Unis) · NBA League Pass en France, beIN Sports selon programmation"},
  news:[
+  ["+46 contre Miami : plus gros écart de Noël depuis 1960, 11e victoire de suite en saison régulière (12 avec la finale de NBA Cup)","NESN · 26 décembre 2026","https://nesn.com/boston-celtics/news/celtics-accomplish-something-nba-hasnt-seen-christmas-1960/fd403057077f43128b217f19"],
+  ["Tatum devient le meilleur marqueur de l'histoire des Celtics un jour de Noël ; Cleveland lundi au TD Garden pour clore la série à domicile","NBC Sports · 26 décembre 2026","https://www.nbcsports.com/nba/news/tatum-scores-30-points-to-carry-celtics-to-131-85-rout-over-heat-in-a-battle-of-easts-top-teams"],
   ["Tatum (30 points, 9 passes) porte les Celtics dans une démonstration de Noël contre Miami, 11e victoire de suite","Sportsnet · 25 décembre 2026","https://www.sportsnet.ca/nba/article/celtics-run-win-streak-to-11-games-with-rout-of-heat/"],
-  ["+46 contre le Heat : deuxième plus gros écart de l'histoire NBA un jour de Noël, record de franchise égalé avec 21 tirs à 3 points","NBC Sports Boston · 25 décembre 2026","https://www.nbcsportsboston.com/nba/boston-celtics/live-updates-heat-christmas-day-jayson-tatum-giannis-antetokounmpo/821768/"],
-  ["Boston 10-0 en décembre, 23-8, trois matchs d'avance en tête de l'Est avant Cleveland lundi","Celtics Wire · 25 décembre 2026","https://celticswire.usatoday.com/story/sports/nba/celtics/2026/12/25/celtics-give-heat-festive-beatdown-in-131-85-blowout/93378405007/"],
-  ["Spoelstra battu pour la première fois à Noël après neuf victoires, Miami tenu à 85 points","Reuters · 25 décembre 2026","https://www.reuters.com/sports/basketball/celtics-shoot-down-heat-notch-11th-consecutive-win--flm-2026-12-25/"]]},
+  ["+46 contre le Heat : deuxième plus gros écart de l'histoire NBA un jour de Noël, record de franchise égalé avec 21 tirs à 3 points","NBC Sports Boston · 25 décembre 2026","https://www.nbcsportsboston.com/nba/boston-celtics/live-updates-heat-christmas-day-jayson-tatum-giannis-antetokounmpo/821768/"]
+]},
 {id:"patriots",name:"Patriots",full:"New England Patriots",league:"NFL · Gillette Stadium",icon:"football",bg:"#00142e",bg2:"#002244",accent:"#E31837",
  last:{label:"Dernier résultat · lundi 21 décembre 2026",home:"Kansas City Chiefs",away:"Patriots",score:"20 – 23",badge:"Victoire à l'extérieur",meta:"Arrowhead · Tommy DeVito 255 yards et 2 touchdowns malgré une blessure au torse"},
  rank:{big:"2e AFC East",playoffs:{cls:"yes",text:"Playoffs : oui · 7e AFC, dernier wild card"},rows:[["Bilan","8 victoires · 6 défaites"],["Division","2e derrière Buffalo (13-2), 4-0 en division"],["Conférence","8-1, meilleur bilan AFC"]]},
  next:{label:"Prochain match · heure française",match:"New York Jets vs Patriots",when:"Dimanche 27 décembre 2026 · 19 h 00",where:"MetLife Stadium · dimanche 27 décembre 13 h 00 heure de Boston, Jets 5-9",tv:"CBS (États-Unis) · beIN Sports / NFL Game Pass en France selon programmation"},
  news:[
-  ["Drake Maye (péroné), TreVeyon Henderson et Reggie Gilliam forfaits chez les Jets ; DeVito et Stevenson incertains","Patriots.com · 25 décembre 2026","https://www.patriots.com/news/injury-report-analysis-qb-tommy-devito-rb-rhamondre-stevenson-questionable-for-sunday-s-game-vs-the-jets"],
-  ["Maye pourrait reprendre l'entraînement dès la semaine prochaine, retour possible avant la fin de saison régulière","Pats Pulpit · 25 décembre 2026","https://www.patspulpit.com/new-england-patriots-news/148501/patriots-vs-jets-friday-injury-report-tommy-devito-rhamondre-stevenson-questionable-week-16"],
-  ["Aperçu officiel semaine 16 : déplacement chez les Jets, New England mène la série historique 78-56-1","Patriots.com · 23 décembre 2026","https://www.patriots.com/news/game-preview-patriots-at-jets-nfl-week-16"]]},
+  ["Christian Gonzalez (maladie) ajouté samedi aux incertains, avec DeVito (torse) et Stevenson (genou) ; Maye, Henderson et Gilliam forfaits","Patriots.com · 26 décembre 2026","https://www.patriots.com/news/week-16-injury-report-patriots-at-jets"],
+  ["DeVito devrait tenir sa place chez les Jets malgré son torse touché ; en cas de forfait, le rookie Behren Morton prendrait le relais","ClutchPoints · 26 décembre 2026","https://clutchpoints.com/nfl/new-england-patriots/patriots-week-16-injury-report-vs-jets-new-england-rbs-both-banged-up"],
+  ["Aujourd'hui 19 h 00 heure française chez les Jets (5-9) : New England défend le dernier wild card AFC, Cleveland juste derrière","Eastern Maine Sports · 26 décembre 2026","https://easternmainesports.com/2026/12/26/patriots-jets-preview/"],
+  ["Maye pourrait reprendre l'entraînement dès la semaine prochaine, retour possible avant la fin de saison régulière","Pats Pulpit · 25 décembre 2026","https://www.patspulpit.com/new-england-patriots-news/148501/patriots-vs-jets-friday-injury-report-tommy-devito-rhamondre-stevenson-questionable-week-16"]]},
 {id:"bruins",name:"Bruins",full:"Boston Bruins",league:"NHL · TD Garden",icon:"hockey",bg:"#111111",bg2:"#2b2b2b",accent:"#FFB81C",
- last:{label:"Dernier résultat · mardi 22 décembre 2026",home:"New York Islanders",away:"Bruins",score:"5 – 2",badge:"Défaite · 4e de suite",meta:"UBS Arena · buts de JJ Peterka et Pavel Zacha, Jeremy Swayman 20 arrêts"},
- rank:{big:"6e Atlantique",playoffs:{cls:"no",text:"Playoffs : non · 10e à l'Est, à 4 points du wild card"},rows:[["Bilan","19-17-1 · 39 points en 37 matchs"],["Série","4 défaites de suite, 3-7-0 sur les 10 derniers"],["Buts","123 marqués · 119 encaissés"]]},
- next:{label:"Prochain match · heure française",match:"Bruins vs New York Islanders",when:"Dimanche 27 décembre 2026 · 01 h 00 (nuit de samedi à dimanche)",where:"TD Garden, Boston · samedi 26 décembre 19 h 00 heure de Boston, revanche après la défaite 5-2",tv:"NESN (États-Unis) · NHL.tv en France selon programmation"},
+ last:{label:"Dernier résultat · samedi 26 décembre 2026",home:"Bruins",away:"New York Islanders",score:"5 – 2",badge:"Victoire · série de 4 défaites brisée",meta:"TD Garden · Pavel Zacha deux buts, Michael DiPietro 23 arrêts, David Pastrnak deux passes · revanche du 5-2 encaissé mardi à Elmont"},
+ rank:{big:"6e Atlantique",playoffs:{cls:"no",text:"Playoffs : non · 10e à l'Est, à 4 points du wild card"},rows:[["Bilan","20-17-1 · 41 points en 38 matchs"],["Wild card","Tampa Bay et Buffalo à 45 points, Rangers à 41 aussi"],["Buts","128 marqués · 121 encaissés"]]},
+ next:{label:"Prochain match · heure française",match:"New Jersey Devils vs Bruins",when:"Lundi 28 décembre 2026 · 01 h 00 (nuit de dimanche à lundi)",where:"Prudential Center, Newark · dimanche 27 décembre 19 h 00 heure de Boston, Devils 27-12-0, 2es de la Métropolitaine",tv:"NESN / MSGSN (États-Unis) · NHL.tv en France selon programmation"},
  news:[
-  ["Quatrième défaite de suite avant la trêve des Fêtes, départ raté chez les Islanders","NESN · 23 décembre 2026","https://nesn.com/boston-bruins/news/bruins-islanders-takeaways-slow-start-offensive-struggles/c6dcd5121e0c4e9be77a681a"],
-  ["Schaefer marque deux fois, Boston s'incline 5-2 à Elmont","NHL.com · 23 décembre 2026","https://www.nhl.com/bruins/news/boston-bruins-new-york-islanders-game-recap-december-22-2026-x8998"],
-  ["Les Bruins sortis des places de playoffs après un mois de décembre difficile (3-8-0)","Inside The Rink · 23 décembre 2026","https://insidetherink.com/bruins-losing-streak-islanders-schaefer/"]]},
+  ["Zacha marque deux fois, Boston bat les Islanders 5-2 et met fin à quatre défaites de suite","NHL.com · 27 décembre 2026","https://www.nhl.com/bruins/news/new-york-islanders-boston-bruins-game-recap-december-26-2026-x9149"],
+  ["Réponse attendue après la trêve : Zacha, Hagens, Minten et Aspirot buteurs, DiPietro solide dans les cages","NESN · 27 décembre 2026","https://nesn.com/boston-bruins/news/bruins-vs-islanders-takeaways-zacha-young-talent-lead-bostons-bounce-back-win/f7a52034b33ad1f1611acd44"],
+  ["La série de trois victoires des Islanders s'arrête au TD Garden, Holmström et Pelech buteurs pour New York","NHL.com · 27 décembre 2026","https://www.nhl.com/islanders/news/takeaways-islanders-bruins-dec-26-2026"],
+  ["Enchaînement dès ce soir chez les Devils, deuxièmes de la Métropolitaine, avant Edmonton mercredi au TD Garden","Hockey.com · calendrier vérifié le 27 décembre 2026","https://www.hockey.com/nhl/teams/boston-bruins/schedule"]]},
 {id:"redsox",name:"Red Sox",full:"Boston Red Sox",league:"MLB · Fenway Park",icon:"baseball",bg:"#8f1220",bg2:"#D22630",accent:"#ffffff",card:"rgba(12,35,64,.30)",
  last:{label:"Hors saison · lockout MLB",home:"Red Sox",away:"—",score:"Intersaison",badge:"Lockout en cours",meta:"Aucun match, transactions gelées pendant le conflit social MLB"},
  rank:{big:"Intersaison",playoffs:{cls:"na",text:"Playoffs : saison terminée"},rows:[["État","Lockout, aucune négociation depuis le 17 décembre"],["Reprise","Pas attendue avant janvier"],["Fenway Park","Prochaine saison 2027"]]},
  next:{label:"Prochain match",match:"Saison 2027 à venir",when:"Calendrier à confirmer après la fin du lockout",where:"Fenway Park, Boston",tv:"NESN (États-Unis) · MLB.tv en France"},
  news:[
+  ["Pas de Fenway Fest en 2027 : le lockout prive les Red Sox de leur fête de janvier avec les fans, selon Chris Cotillo (MassLive)","MLB Trade Rumors · 26 décembre 2026","https://www.mlbtraderumors.com/2026/12/the-opener-gurriel-red-sox-ruth.html"],
   ["Boston serait parmi les candidats pour signer Brandon Lowe (35 home runs en 2026) une fois le lockout terminé, selon Jon Heyman","Yardbarker · 25 décembre 2026","https://www.yardbarker.com/mlb/articles/red_sox_among_candidates_to_sign_two_time_all_star_after_35_homer_season/s1_17861_44759108"],
   ["Lockout, jour 24 à Noël : aucune négociation depuis le 17 décembre, reprise pas attendue avant janvier","FantasyDailies · 25 décembre 2026","https://fantasydailies.com/article/rusty-mitt-merry-christmas-red-sox-nation-boston-s-already-sitting-on-the-cap"],
-  ["La MLB cite le transfert d'Adley Rutschman à Boston dans sa lettre au Congrès sur le lockout","Heavy · 24 décembre 2026","https://heavy.com/sports/mlb/boston-red-sox/mlb-references-adley-rutschman-letter-congress/"],
-  ["Les Red Sox perdraient deux membres importants du département des lanceurs, Nick Otte et Devin Rose","NESN · 23 décembre 2026","https://nesn.com/boston-red-sox/news/red-sox-reportedly-losing-two-important-members-pitching-department/5d1ce62a160e1a2d810998aa"]]}
+  ["La MLB cite le transfert d'Adley Rutschman à Boston dans sa lettre au Congrès sur le lockout","Heavy · 24 décembre 2026","https://heavy.com/sports/mlb/boston-red-sox/mlb-references-adley-rutschman-letter-congress/"]]}
 
 ];
 const main=document.getElementById('main'),nav=document.getElementById('nav');
