@@ -59,11 +59,11 @@ nav button.active{background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.35);color:#1
 <div class="sub" id="subtitle">NBA · TD Garden</div>
 </header>
 <main id="main"></main>
-<p class="note">Données au lundi 28 décembre 2026, heures françaises (Europe/Paris). Mise à jour par Jarvis.</p>
+<p class="note">Données au mardi 29 décembre 2026, heures françaises (Europe/Paris). Mise à jour par Jarvis.</p>
 <div id="updateBanner" hidden role="status"><span>Une nouvelle version de Sports Boston est disponible.</span><button id="updateBtn" type="button">Mettre à jour</button></div>
 <nav id="nav" aria-label="Équipes"></nav>
 <script>
-const VERSION = "2026-12-28.1";
+const VERSION = "2026-12-29.1";
 const ICONS = {
 basket:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c6 6 6 30 0 36M24 6c-6 6-6 30 0 36M10 12c8 5 20 5 28 0M10 36c8-5 20-5 28 0"/></svg>',
 football:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><ellipse cx="24" cy="24" rx="19" ry="11" transform="rotate(-35 24 24)"/><path d="M19 29l10-10M21 24l3 3M25 20l3 3M17 28l3 3"/></svg>',
@@ -72,42 +72,44 @@ baseball:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-widt
 };
 const TEAMS = [
 {id:"celtics",name:"Celtics",full:"Boston Celtics",league:"NBA · TD Garden",icon:"basket",bg:"#04381c",bg2:"#007A33",accent:"#E8C97A",
- last:{label:"Dernier résultat · vendredi 25 décembre 2026, match de Noël",home:"Celtics",away:"Miami Heat",score:"131 – 85",badge:"Victoire · 11e de suite",meta:"TD Garden · Jayson Tatum 30 points et 9 passes, Derrick White 20 points, Payton Pritchard 19 points · 2e plus gros écart de l'histoire NBA à Noël (+46), record NBA de Noël égalé avec 21 tirs à 3 points"},
- rank:{big:"1er à l'Est",playoffs:{cls:"yes",text:"Playoffs : oui · en position de playoffs"},rows:[["Bilan","23 victoires · 8 défaites"],["Conférence Est","1er, 2,5 matchs devant Philadelphie (21-11), Miami 3e (20-12)"],["Série","11 victoires de suite"]]},
- next:{label:"Prochain match · heure française",match:"Celtics vs Cleveland Cavaliers",when:"Mardi 29 décembre 2026 · 02 h 00 (nuit de lundi à mardi)",where:"TD Garden, Boston · lundi 28 décembre 20 h 00 heure de Boston, Cleveland 15-17, 8e à l'Est, 4 victoires de suite",tv:"NBC / Peacock (États-Unis) · NBA League Pass en France, beIN Sports selon programmation"},
+ last:{label:"Dernier résultat · lundi 28 décembre 2026",home:"Celtics",away:"Cleveland Cavaliers",score:"134 – 120",badge:"Victoire · 12e de suite",meta:"TD Garden · Payton Pritchard 28 points en sortie de banc, dont 7 tirs à 3 points, Jayson Tatum 22 points et 7 passes · 21 tirs à 3 points pour Boston, 23 points sur les 13 pertes de balle de Cleveland"},
+ rank:{big:"1er à l'Est",playoffs:{cls:"yes",text:"Playoffs : oui · en position de playoffs"},rows:[["Bilan","24 victoires · 8 défaites"],["Conférence Est","1er, 3 matchs devant Philadelphie (21-11), Miami 3e (20-12)"],["Série","12 victoires de suite, meilleure série NBA en cours"]]},
+ next:{label:"Prochain match · heure française",match:"Chicago Bulls vs Celtics",when:"Jeudi 31 décembre 2026 · 02 h 00 (nuit de mercredi à jeudi)",where:"United Center, Chicago · mercredi 30 décembre 20 h 00 heure de Boston (19 h 00 à Chicago)",tv:"NBC Sports Boston / Peacock (Boston) · NBA League Pass en France, beIN Sports selon programmation"},
  news:[
-  ["Effectif au complet pour Boston ce soir contre Cleveland, 12e victoire de suite en saison régulière en ligne de mire ; Tyson et Tomlin forfaits côté Cavaliers","Celtics Life · 28 décembre 2026","https://www.celticslife.com/2026/12/celtics-cavaliers-clean-injury-report-win-streak.html"],
-  ["Cleveland arrive au TD Garden sur 4 victoires de suite, Mitchell (34 points) et Harden (29) dimanche contre Washington, en deuxième soir de back-to-back","Razón y Saber · 27 décembre 2026","https://www.razonysaber.com/en/2026/nba/celtics-cavaliers-preview-tatum-harden-december-28-2026/"],
-  ["+46 contre Miami : plus gros écart de Noël depuis 1960, 11e victoire de suite en saison régulière (12 avec la finale de NBA Cup)","NESN · 26 décembre 2026","https://nesn.com/boston-celtics/news/celtics-accomplish-something-nba-hasnt-seen-christmas-1960/fd403057077f43128b217f19"],
-  ["Tatum devient le meilleur marqueur de l'histoire des Celtics un jour de Noël ; Cleveland lundi au TD Garden pour clore la série à domicile","NBC Sports · 26 décembre 2026","https://www.nbcsports.com/nba/news/tatum-scores-30-points-to-carry-celtics-to-131-85-rout-over-heat-in-a-battle-of-easts-top-teams"]
+  ["Pritchard marque 28 points avec 7 tirs à 3 points, les Celtics prolongent leur série à 12 victoires contre Cleveland (134-120)","Associated Press · 29 décembre 2026","https://www.thescore.com/nba/news/3695136/pritchard-hits-7-3-pointers-celtics-extend-win-streak-to-12-games-with-134-120-win-over-cavaliers"],
+  ["Pritchard, 28 points en sortie de banc, lance Boston vers une 14e victoire en 16 matchs au TD Garden","Reuters · 29 décembre 2026","https://www.reuters.com/sports/basketball/payton-pritchard-nets-28-off-bench-sparks-celtics-past-cavaliers--flm-2026-12-29/"],
+  ["Récapitulatif Celtics-Cavaliers : Pritchard propulse Boston vers une 12e victoire de suite, série à domicile parfaite","NBC Sports Boston · 28 décembre 2026","https://www.nbcsportsboston.com/nba/boston-celtics/live-updates-cavaliers-highlights-score-win-streak/822154/?os&ref=app"],
+  ["Boston balaie sa série de sept matchs à domicile et n'a plus perdu depuis le 29 novembre ; le banc domine 56-26","Sports Illustrated · 28 décembre 2026","https://www.si.com/nba/celtics/onsi/celtics-win-12th-straight-as-payton-pritchard-buries-donovan-mitchell-cavs-what-the-box-score-won-t-tell-you-01mb03me9c4z"]
 ]},
 {id:"patriots",name:"Patriots",full:"New England Patriots",league:"NFL · Gillette Stadium",icon:"football",bg:"#00142e",bg2:"#002244",accent:"#E31837",
  last:{label:"Dernier résultat · dimanche 27 décembre 2026",home:"New York Jets",away:"Patriots",score:"34 – 0",badge:"Défaite · blanchis chez les Jets",meta:"MetLife Stadium · Cade Klubnik (remplaçant de Geno Smith) 260 yards et 2 touchdowns, Jets 450 yards contre 97 pour New England, DeVito remplacé par le rookie Behren Morton en début de 4e quart"},
  rank:{big:"2e AFC East",playoffs:{cls:"yes",text:"Playoffs : oui · 7e AFC, dernier wild card, devant Cleveland au tie-break conférence"},rows:[["Bilan","8 victoires · 7 défaites"],["Division","2e derrière Buffalo (13-2), 4-1 en division"],["Conférence","8-2 en AFC, Cleveland 8e à 8-7"]]},
  next:{label:"Prochain match · heure française",match:"Patriots vs Denver Broncos",when:"Lundi 4 janvier 2027 · 02 h 20 (nuit de dimanche à lundi)",where:"Gillette Stadium, Foxborough · dimanche 3 janvier 20 h 20 heure de Boston, Denver 11-4, 1er AFC West",tv:"NBC / Peacock, Sunday Night Football (États-Unis) · beIN Sports / NFL Game Pass en France selon programmation"},
  news:[
-  ["Défaite 34-0 qualifiée d'embarrassante : 97 yards d'attaque seulement, record de franchise avec 34 jeux offensifs, mais la 7e place AFC conservée grâce à la défaite de Cleveland","TSN · 27 décembre 2026","https://www.tsn.ca/wires/cp/article/patriots-get-an-embarrassing-reality-check-in-stunning-shutout-loss-to-jets/"],
-  ["Klubnik, entré après la blessure de Geno Smith, lance 260 yards et 2 touchdowns ; les Jets dominent 450 yards à 97","Reuters · 27 décembre 2026","https://www.reuters.com/sports/nfl/behind-backup-qb-cade-klubnik-jets-trounce-patriots-34-0--flm-2026-12-27/"],
-  ["Tableau des playoffs après la semaine 16 : New England 7e AFC à 8-7, devant Cleveland (8-7) au pourcentage en conférence","Bleacher Report · 28 décembre 2026","https://bleacherreport.com/articles/25549570-nfl-playoff-bracket-picture-2026-27-and-afc-nfc-standings-after-week-16-sunday-slate"],
-  ["Denver à New England déplacé en Sunday Night Football le dimanche 3 janvier à 20 h 20 heure de Boston, sur NBC","Broncos Wire · 22 décembre 2026","https://broncoswire.usatoday.com/story/sports/nfl/broncos/2026/12/22/nfl-news-date-time-tv-channel-for-broncos-patriots-game/93299298007/"]]},
+  ["Drake Maye ne s'entraînera pas cette semaine et manquera le match contre Denver dimanche soir ; Tommy DeVito enchaînera un 6e départ","The Pats Empire · 28 décembre 2026","https://thepatsempire.com/news/patriots-drake-maye-out-vs-broncos-won-t-2026-12-28"],
+  ["Christian Elliss, meilleur plaqueur de l'équipe, en protocole commotion après sa sortie chez les Jets ; sa présence contre Denver est incertaine","The Pats Empire · 28 décembre 2026","https://thepatsempire.com/news/patriots-christian-elliss-concussion-protocol-2026-12-28"],
+  ["À 8-7, New England garde la 7e et dernière place de playoffs AFC grâce aux défaites de Pittsburgh et Cleveland dimanche","The Pats Empire · 28 décembre 2026","https://thepatsempire.com/news/patriots-drake-maye-out-vs-broncos-won-t-2026-12-28"],
+  ["Denver (11-4) à New England dimanche 3 janvier à 20 h 20 heure de Boston sur NBC/Peacock, Sunday Night Football","JM Sports · 28 décembre 2026","https://jmsports.win/broncos-vs-patriots-pick/"]
+]},
 {id:"bruins",name:"Bruins",full:"Boston Bruins",league:"NHL · TD Garden",icon:"hockey",bg:"#111111",bg2:"#2b2b2b",accent:"#FFB81C",
  last:{label:"Dernier résultat · dimanche 27 décembre 2026",home:"New Jersey Devils",away:"Bruins",score:"1 – 4",badge:"Victoire · 2e de suite",meta:"Prudential Center, Newark · Michael DiPietro 33 arrêts malgré 34 tirs des Devils contre 16, Fraser Minten 13e but (record d'équipe), Poitras et Khusnutdinov un but et une passe chacun, Pastrnak buteur en supériorité"},
- rank:{big:"6e Atlantique",playoffs:{cls:"no",text:"Playoffs : non · 10e à l'Est, à 2 points du wild card"},rows:[["Bilan","21-17-1 · 43 points en 39 matchs"],["Wild card","Tampa Bay et Buffalo à 45 points, Rangers à 43 aussi"],["Buts","132 marqués · 122 encaissés"]]},
- next:{label:"Prochain match · heure française",match:"Bruins vs Edmonton Oilers",when:"Jeudi 31 décembre 2026 · 01 h 30 (nuit de mercredi à jeudi)",where:"TD Garden, Boston · mercredi 30 décembre 19 h 30 heure de Boston, Edmonton 28-8-4",tv:"NESN / ESPN+ (États-Unis) · NHL.tv en France selon programmation"},
+ rank:{big:"6e Atlantique",playoffs:{cls:"no",text:"Playoffs : non · 10e à l'Est, à 2 points du wild card"},rows:[["Bilan","21-17-1 · 43 points en 39 matchs"],["Wild card","Tampa Bay et Buffalo à 45 points, Rangers à 43 aussi, Washington à 42"],["Buts","132 marqués · 122 encaissés"]]},
+ next:{label:"Prochain match · heure française",match:"Bruins vs Edmonton Oilers",when:"Jeudi 31 décembre 2026 · 01 h 30 (nuit de mercredi à jeudi)",where:"TD Garden, Boston · mercredi 30 décembre 19 h 30 heure de Boston, Edmonton 28-9-4, Connor McDavid 85 points",tv:"NESN / ESPN+ (États-Unis) · NHL.tv en France selon programmation"},
  news:[
-  ["DiPietro tient Boston à flot (33 arrêts), Minten, Khusnutdinov, Poitras et Pastrnak buteurs : victoire 4-1 chez les Devils","NHL.com · 28 décembre 2026","https://www.nhl.com/bruins/news/bruins-beat-devils-4-1-backstopped-by-dipietro"],
-  ["Quatrième défaite de suite pour New Jersey, dominé 4-1 malgré 34 tirs contre 16","NHL.com · 28 décembre 2026","https://www.nhl.com/news/boston-bruins-new-jersey-devils-game-recap-december-27-2026"],
-  ["La jeunesse et DiPietro portent les Bruins à Newark, deuxième victoire en deux soirs","NESN · 28 décembre 2026","https://nesn.com/boston-bruins/news/bruins-vs-devils-takeaways-bostons-young-talent-dipietro-lead-win/1228e6dd9124e2ac8b5741eb"],
-  ["Prochain rendez-vous mercredi au TD Garden contre Edmonton (28-8-4), 19 h 30 heure de Boston sur NESN/ESPN+","Hub Sports Report · 27 décembre 2026","https://hubsportsreport.com/posts/2026-12-27-preview-bruins-vs-oilers-preview-boston-hosts-28-8-4-edmonton-at-td-garden/"]]},
+  ["Edmonton (28-9-4, 60 points) mercredi au TD Garden : McDavid à 85 points, Draisaitl 32 buts, Boston à 2 points du wild card","HockeyMetrix · 28 décembre 2026","https://www.hockeymetrix.com/games/2026-12-30-edm-at-bos"],
+  ["Aperçu Bruins-Oilers : Boston (21-17-1, 9e à l'Est) reçoit Edmonton mercredi 19 h 30 heure de Boston sur NESN/ESPN+, Swayman malade","Hub Sports Report · 27 décembre 2026","https://hubsportsreport.com/posts/2026-12-27-preview-bruins-vs-oilers-preview-boston-hosts-28-8-4-edmonton-at-td-garden/"],
+  ["Classement Est après les matchs du 28 décembre : Boston 10e avec 43 points, à 2 points de Tampa Bay et Buffalo (45)","Daily Hockey · 29 décembre 2026","https://daily.hockey/standings"],
+  ["DiPietro tient Boston à flot (33 arrêts), Minten, Khusnutdinov, Poitras et Pastrnak buteurs : victoire 4-1 chez les Devils","NHL.com · 28 décembre 2026","https://www.nhl.com/bruins/news/bruins-beat-devils-4-1-backstopped-by-dipietro"]
+]},
 {id:"redsox",name:"Red Sox",full:"Boston Red Sox",league:"MLB · Fenway Park",icon:"baseball",bg:"#8f1220",bg2:"#D22630",accent:"#ffffff",card:"rgba(12,35,64,.30)",
  last:{label:"Hors saison · lockout MLB",home:"Red Sox",away:"—",score:"Intersaison",badge:"Lockout en cours",meta:"Aucun match, transactions gelées pendant le conflit social MLB"},
- rank:{big:"Intersaison",playoffs:{cls:"na",text:"Playoffs : saison terminée"},rows:[["État","Lockout, aucune négociation depuis le 17 décembre"],["Reprise","Pas attendue avant janvier"],["Fenway Park","Prochaine saison 2027"]]},
+ rank:{big:"Intersaison",playoffs:{cls:"na",text:"Playoffs : saison terminée"},rows:[["État","Lockout depuis le 2 décembre, transactions gelées"],["Reprise","Pas attendue avant janvier"],["Fenway Park","Prochaine saison 2027"]]},
  next:{label:"Prochain match",match:"Saison 2027 à venir",when:"Calendrier à confirmer après la fin du lockout",where:"Fenway Park, Boston",tv:"NESN (États-Unis) · MLB.tv en France"},
  news:[
-  ["Effectif gelé par le lockout depuis le 2 décembre : Bauers, Fortes et Civale arrivés avant le gel, Duran parti à San Diego, il manque encore un lanceur de rotation et un 4e voltigeur","The Boston Report · 27 décembre 2026","https://thebostonreport.com/2026/12/27/red-sox-offseason-moves-needs-mlb-lockout/"],
-  ["Bilan intersaison sous lockout : premier gros bâton signé (Bauers), profondeur de rotation remaniée, Duran échangé","Yardbarker · 27 décembre 2026","https://www.yardbarker.com/mlb/articles/lockout_spotlight_boston_red_sox/s1_13237_44765212"],
-  ["Pas de Fenway Fest cet hiver : le lockout interdit l'usage des joueurs pour les animations avec les fans","Between the Fans · 27 décembre 2026","https://betweenthefans.com/news/btf-brief-red-sox-no-fenway-fest-lockout-20261226"],
-  ["Pas de Fenway Fest en 2027 : le lockout prive les Red Sox de leur fête de janvier avec les fans, selon Chris Cotillo (MassLive)","MLB Trade Rumors · 26 décembre 2026","https://www.mlbtraderumors.com/2026/12/the-opener-gurriel-red-sox-ruth.html"]
+  ["Garrett Whitlock, représentant syndical des Red Sox, se dit optimiste pour une saison 2027 complète malgré le lockout ; sa fracture de fatigue au tibia guérit comme prévu","The Boston Globe · 28 décembre 2026","https://merez.cloud/2026/12/28/sports/garrett-whitlock-mlb-lockout/?p1=Article_Recirc_InThisSection"],
+  ["Les Red Sox recrutent Omar López, ancien coach des Astros, comme assistant spécial au développement des joueurs","NESN · 28 décembre 2026","https://nesn.com/boston-red-sox/news/red-sox-reportedly-add-championship-winning-manager-organization/eeaa0871b998b1e129a04563"],
+  ["Une vague d'échanges est attendue dès la fin du lockout ; Boston surveille le marché pour un lanceur de rotation et de la profondeur au champ extérieur","The Fenway Ledger · 28 décembre 2026","https://betabriefing.ai/channels/the-fenway-ledger/briefings/2026-12-28/"],
+  ["Whitlock suit un programme hivernal normal, sans le staff du club, le lockout interdisant tout contact avec les joueurs","Yardbarker · 28 décembre 2026","https://www.yardbarker.com/mlb/articles/garrett_whitlock_injury_recovery_on_track_for_red_sox_bullpen/s1_17353_44770391"]
 ]}
 
 ];
